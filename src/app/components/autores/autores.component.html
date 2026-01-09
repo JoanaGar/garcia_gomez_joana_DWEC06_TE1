@@ -1,0 +1,27 @@
+<h2>Autores</h2>
+
+<form [formGroup]="autorForm" (ngSubmit)="saveAutor()">
+
+    <input formControlName="nombre" placeholder="Nombre">
+
+    <input formControlName="apellido" placeholder="Apellido">
+
+    <input formControlName="fechaNacimiento" type="date" placeholder="Fecha de Nacimiento">
+
+    <input formControlName="nacionalidad" placeholder="Nacionalidad">
+
+    <button type="submit" [disabled]="autorForm.invalid">
+        {{ editMode ? 'Actualizar' : 'Agregar' }}
+    </button>
+    <button type="button" (click)="cancelEdit()" *ngIf="editMode">Cancelar</button>
+</form>
+
+<hr>
+
+<ul>
+    <li *ngFor="let autor of autores">
+        {{ autor.nombre }} {{ autor.apellido }}
+        <button (click)="editAutor(autor)">Editar</button>
+        <button (click)="deleteAutor(autor)">Eliminar</button>
+    </li>
+</ul>

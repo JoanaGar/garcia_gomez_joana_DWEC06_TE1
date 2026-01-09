@@ -1,0 +1,29 @@
+<div *ngIf="libro$ | async as libro" class="detail-container">
+  
+  <h2>{{ libro.title }}</h2>
+
+  <!-- Imagen de la portada -->
+  <img *ngIf="libro.covers" 
+       [src]="'https://covers.openlibrary.org/b/id/' + libro.covers[0] + '-L.jpg'" 
+       alt="Portada de {{ libro.title }}">
+
+  <!-- Descripción -->
+  <div class="description">
+    <h3>Descripción</h3>
+    <p>{{ getFormattedDescription(libro ) }}</p>
+  </div>
+
+  <!-- Otros detalles -->
+  <div class="meta-data">
+    <p><strong>Primera publicación:</strong> {{ libro.first_publish_date || 'No disponible' }}</p>
+    <p><strong>Temas:</strong> {{ libro.subjects?.join(', ') || 'No disponibles' }}</p>
+  </div>
+
+  <a routerLink="/libros">← Volver a la lista</a>
+
+</div>
+
+<!-- Mensaje de carga mientras esperamos la respuesta de la API -->
+<div *ngIf="!(libro$ | async)">
+  <p>Cargando detalles del libro...</p>
+</div>

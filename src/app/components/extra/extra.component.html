@@ -1,0 +1,18 @@
+<h2>Línea de Tiempo de Publicaciones</h2>
+<p>Un recorrido cronológico a través de los libros de nuestra colección.</p>
+
+<div *ngIf="librosOrdenados.length > 0; else noBooks" class="timeline-container">
+  <ul>
+    <li *ngFor="let libro of librosOrdenados" class="timeline-item">
+      <div class="timeline-year">{{ libro.fechaPublicacion }}</div>
+      <div class="timeline-content">
+        <strong>{{ libro.titulo }}</strong>
+        <small *ngIf="libro.nombreAutor"> por {{ libro.nombreAutor }}</small>
+      </div>
+    </li>
+  </ul>
+</div>
+
+<ng-template #noBooks>
+  <p><i>Cargando la línea de tiempo...</i></p>
+</ng-template>

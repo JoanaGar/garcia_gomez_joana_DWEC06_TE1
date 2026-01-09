@@ -1,0 +1,59 @@
+<h2>Catálogo de Libros</h2>
+
+<!-- Formulario para agregar/editar libros -->
+<form [formGroup]="libroForm" (ngSubmit)="saveLibro()">
+    <input formControlName="titulo" placeholder="Título del libro">
+    <input formControlName="nombreAutor" type="text" placeholder="Nombre del autor">
+    <input formControlName="genero" placeholder="Género">
+    <input formControlName="fechaPublicacion" placeholder="Año de publicación">
+    <textarea formControlName="descripcion" placeholder="Descripción breve..."></textarea>
+    <button type="submit" class="btn-primary" [disabled]="libroForm.invalid">
+        {{ editMode ? 'Actualizar Libro' : 'Agregar Libro' }}
+    </button>
+    <button type="button" class="btn-secondary" *ngIf="editMode" (click)="cancelEdit()">Cancelar</button>
+</form>
+
+<!-- Filtro por Autor -->
+<div class="search-container">
+    <label for="author-select">Filtrar por Autor:</label>
+    <select 
+        *ngIf="uniqueAuthors.length > 0"
+        id="author-select"
+        #authorSelect
+        (change)="filterByAuthor(authorSelect.value)"
+    >
+        <option value="">-- Todos los Autores --</option>
+        <option *ngFor="let author of uniqueAuthors" [value]="author">{{ author }}</option>
+    </select>
+    <span *ngIf="uniqueAuthors.length === 0">Cargando autores...</span>
+    
+    <button class="btn-secondary" (click)="clearFilter()">Limpiar Filtro</button>
+</div>
+
+<!-- Contenedor de las Tarjetas de Libros -->
+<div class="card-container">
+    <div class="book-card" *ngFor="let libro of libros">
+        <img [src]="libro.portadaUrl" alt="Portada de {{ libro.titulo }}">
+        <div class="card-content">
+        <div *ngIf="isFromOpenLibrary(libro.id); else localBookTitle">
+            <h3><a [routerLink]="['/libros', libro.id]">{{ libro.titulo }}</a></h3>
+        </div>
+        <ng-template #localBookTitle>
+            <h3>{{ libro.titulo }}</h3>
+        </ng-template>
+        
+        <p *ngIf="libro.nombreAutor"><strong>Autor:</strong> {{ libro.nombreAutor }}</p>
+        <p *ngIf="libro.genero && libro.genero !== 'Desconocido'"><strong>Género:</strong> {{ libro.genero }}</p>
+        </div>
+        
+        <div class="card-actions">
+        <button class="btn-secondary" (click)="editLibro(libro)">Editar</button>
+        <button class="btn-secondary" (click)="deleteLibro(libro)">Eliminar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Mensaje si no hay libros que mostrar -->
+<div *ngIf="libros.length === 0" class="no-results">
+    <p>No se encontraron libros.</p>
+</div>
